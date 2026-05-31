@@ -1,0 +1,69 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-dailymed-spls"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "DailyMed Structured Product Labels subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-dailymed-spls"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "dailymed.spl/list",
+  "dailymed.spl/get",
+  "dailymed.spl/schema",
+  "health/check",
+]
+subject_kinds = ["dailymed.spl"]
+
+[[env]]
+key = "DAILYMED_SPLS_API_URL"
+description = "Optional DailyMed SPLs API URL. Defaults to https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json."
+required = false
+
+[[env]]
+key = "DAILYMED_SPLS_DRUG_NAME"
+description = "DailyMed drug_name query. Defaults to aspirin."
+required = false
+
+[[env]]
+key = "DAILYMED_SPLS_NAME_TYPE"
+description = "DailyMed name_type query. Defaults to both."
+required = false
+
+[[env]]
+key = "DAILYMED_SPLS_QUERY"
+description = "Optional local text query over SPL title, set id, category, DEA schedule, and boxed warning fields."
+required = false
+
+[[env]]
+key = "DAILYMED_SPLS_DOCUMENT_TYPE"
+description = "Optional local document type filter."
+required = false
+
+[[env]]
+key = "DAILYMED_SPLS_MARKETING_CATEGORY"
+description = "Optional local marketing category filter."
+required = false
+
+[[env]]
+key = "DAILYMED_SPLS_BOXED_WARNING"
+description = "Optional boxed warning filter. Accepts true or false."
+required = false
+
+[[env]]
+key = "DAILYMED_SPLS_PAGE"
+description = "DailyMed API page number. Defaults to 1."
+required = false
+
+[[env]]
+key = "DAILYMED_SPLS_LIMIT"
+description = "Optional list page size from 1 to 100. Defaults to 100."
+required = false
